@@ -201,8 +201,8 @@
 
     /**
      * Builds table rows from party data. Disappeared parties (0 seats in 2026
-     * while having had seats in 2022) are rendered as ghost rows with reduced
-     * opacity and a strikethrough on the party name.
+     * while having had seats in 2022) are rendered as ghost rows with muted
+     * text, a faded party dot and a strikethrough on the party name.
      *
      * Each row displays the party color dot, name, seat count, and optional
      * seat difference. Returns the created rows for coalition mode usage.
