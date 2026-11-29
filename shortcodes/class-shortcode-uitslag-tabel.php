@@ -94,7 +94,7 @@ class Shortcode_Uitslag_Tabel {
 				. '.zw-gr26-uitslag-diff--plus{color:#2e7d32;background:#e8f5e9}'
 				. '.zw-gr26-uitslag-diff--min{color:#c62828;background:#ffebee}'
 				. '.zw-gr26-uitslag-diff--nw{color:#1565c0;background:#e3f2fd}'
-				. '.dark .zw-gr26-uitslag-opkomst--2022{background:rgba(255,255,255,.05)!important;color:rgba(255,255,255,.55)!important}'
+				. '.dark .zw-gr26-uitslag-opkomst--2022{background:rgba(255,255,255,.05)!important;color:#99a1af!important}'
 				. '.zw-gr26-uitslag-opkomst{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}'
 				. '@media(max-width:480px){.zw-gr26-uitslag-opkomst span{font-size:.72em!important;padding:4px 9px!important}}'
 				. '</style>';
