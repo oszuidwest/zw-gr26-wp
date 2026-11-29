@@ -200,10 +200,8 @@
     }
 
     /**
-     * Sets a coalition row's selection state. The `is-selected` class drives
-     * the styling and `aria-pressed` exposes the same state to assistive
-     * technology, so both are always changed together. Rows only expose a
-     * pressed state while they are interactive (role="button" in coalition mode).
+     * Selects or deselects a coalition row; keeps `is-selected` and
+     * `aria-pressed` in sync.
      *
      * @access private
      *
@@ -212,9 +210,7 @@
      */
     function setRowSelected(row, selected) {
         row.classList.toggle('is-selected', selected);
-        if (row.getAttribute('role') === 'button') {
-            row.setAttribute('aria-pressed', String(selected));
-        }
+        row.setAttribute('aria-pressed', String(selected));
     }
 
     /**
@@ -428,10 +424,7 @@
                     rows.forEach((row, i) => {
                         row.setAttribute('tabindex', '0');
                         row.setAttribute('role', 'button');
-                        setRowSelected(
-                            row,
-                            row.classList.contains('is-selected'),
-                        );
+                        row.setAttribute('aria-pressed', 'false');
                         row.classList.remove('coal-hint');
                         void row.offsetWidth;
                         setTimeout(
@@ -442,8 +435,7 @@
                 } else {
                     donutTotal.textContent = getTotalZetels();
                     for (const row of rows) {
-                        setRowSelected(row, false);
-                        row.classList.remove('coal-hint');
+                        row.classList.remove('is-selected', 'coal-hint');
                         row.removeAttribute('tabindex');
                         row.removeAttribute('role');
                         row.removeAttribute('aria-pressed');
