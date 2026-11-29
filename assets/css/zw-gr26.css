@@ -538,8 +538,8 @@ a.zw-gr26-hero__nav-item:hover::before {
 }
 
 .zw-gr26-binnenkort__badge {
-    background: rgba(255, 255, 255, 0.85);
-    color: #666;
+    background: #fff;
+    color: var(--zw-gr26-muted);
 }
 
 /* === EXPLAINERS CAROUSEL === */
@@ -1478,7 +1478,7 @@ body.zw-gr26-modal-open {
 
 .zw-gr26-stem__adres {
     font-size: 13px;
-    color: #666;
+    color: var(--zw-gr26-muted);
     margin-top: 1px;
 }
 
@@ -1716,11 +1716,11 @@ body.zw-gr26-modal-open {
     font-weight: 700;
     text-decoration: none;
     color: #fff;
-    transition: opacity var(--zw-gr26-ease-fast);
+    transition: filter var(--zw-gr26-ease-fast);
 }
 
 .zw-gr26-podcast__btn:hover {
-    opacity: 0.85;
+    filter: brightness(0.9);
 }
 
 .zw-gr26-podcast__btn--spotify,
@@ -2066,18 +2066,12 @@ body.zw-gr26-modal-open {
     outline-offset: 2px;
 }
 
-.zw-gr26-modal__close:focus,
+/* Buttons on a dark or coloured background */
 .zw-gr26-modal__close:focus-visible,
-.zw-gr26-modal__refresh:focus,
-.zw-gr26-modal__refresh:focus-visible {
-    outline: none;
-    background: rgba(255, 255, 255, 0.4);
-}
-
-.zw-gr26-coal-toggle:focus,
+.zw-gr26-modal__refresh:focus-visible,
 .zw-gr26-coal-toggle:focus-visible {
-    outline: none;
-    background: #15326e;
+    outline: 2px solid #fff;
+    outline-offset: -4px;
 }
 
 .zw-gr26-programma__select:focus-visible {
