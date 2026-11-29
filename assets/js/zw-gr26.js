@@ -200,8 +200,8 @@
     }
 
     /**
-     * Selects or deselects a coalition row; keeps `is-selected` and
-     * `aria-pressed` in sync.
+     * Selects or deselects a coalition row; keeps `is-selected` on the row
+     * and `aria-pressed` on its party button in sync.
      *
      * @access private
      *
@@ -210,7 +210,41 @@
      */
     function setRowSelected(row, selected) {
         row.classList.toggle('is-selected', selected);
-        row.setAttribute('aria-pressed', String(selected));
+        row.querySelector('.zw-gr26-tbl__toggle')?.setAttribute(
+            'aria-pressed',
+            String(selected),
+        );
+    }
+
+    /**
+     * Wraps the party name of a coalition row in a toggle button, or
+     * unwraps it again. The row stays a plain table row; the native button
+     * gives keyboard access and a click that bubbles to the row handler.
+     *
+     * @access private
+     *
+     * @param {HTMLTableRowElement} row Party row.
+     * @param {boolean}             on  Whether the row is in coal mode.
+     */
+    function setRowToggle(row, on) {
+        if (!on) {
+            row.querySelector('.zw-gr26-tbl__toggle')?.replaceWith(
+                row.querySelector('.zw-gr26-tbl__name'),
+            );
+            return;
+        }
+        const name = row.querySelector('.zw-gr26-tbl__name');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'zw-gr26-tbl__toggle';
+        button.setAttribute('aria-pressed', 'false');
+        // A held Enter key clicks a button on every repeat (and relaunches
+        // the majority confetti); toggle once per press.
+        button.addEventListener('keydown', (e) => {
+            if (e.repeat && e.key === 'Enter') e.preventDefault();
+        });
+        name.replaceWith(button);
+        button.appendChild(name);
     }
 
     /**
@@ -272,12 +306,6 @@
 
             if (!isGhost) {
                 tr.addEventListener('click', () => onClick(tr));
-                tr.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        onClick(tr);
-                    }
-                });
             }
 
             tr.appendChild(tdParty);
@@ -422,9 +450,7 @@
                 if (coalMode) {
                     drawCoalDonut(getSelectedRows());
                     rows.forEach((row, i) => {
-                        row.setAttribute('tabindex', '0');
-                        row.setAttribute('role', 'button');
-                        row.setAttribute('aria-pressed', 'false');
+                        setRowToggle(row, true);
                         row.classList.remove('coal-hint');
                         void row.offsetWidth;
                         setTimeout(
@@ -434,11 +460,16 @@
                     });
                 } else {
                     donutTotal.textContent = getTotalZetels();
+                    // Safari does not focus a clicked button, so focus can
+                    // still be on a party button that is about to be removed.
+                    if (
+                        rows.some((row) => row.contains(document.activeElement))
+                    ) {
+                        coalToggle.focus();
+                    }
                     for (const row of rows) {
                         row.classList.remove('is-selected', 'coal-hint');
-                        row.removeAttribute('tabindex');
-                        row.removeAttribute('role');
-                        row.removeAttribute('aria-pressed');
+                        setRowToggle(row, false);
                     }
                     donutEl.classList.remove('has-majority');
                     container.classList.remove('has-majority');

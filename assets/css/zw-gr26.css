@@ -1175,6 +1175,16 @@ body.zw-gr26-modal-open {
     font-weight: 600;
 }
 
+.zw-gr26-tbl__toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    cursor: inherit;
+}
+
 .zw-gr26-tbl__seats {
     font-weight: 800;
     font-size: 14px;
@@ -2070,6 +2080,7 @@ body.zw-gr26-modal-open {
 .zw-gr26-section__link:focus-visible,
 .zw-gr26-stem__website:focus-visible,
 .zw-gr26-coal-status__reset:focus-visible,
+.zw-gr26-tbl__toggle:focus-visible,
 .zw-gr26-programma__select:focus-visible {
     outline: 2px solid var(--zw-gr26-blue);
     outline-offset: 2px;
