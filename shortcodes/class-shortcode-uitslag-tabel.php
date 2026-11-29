@@ -87,12 +87,14 @@ class Shortcode_Uitslag_Tabel {
 				. '.dark .zw-gr26-uitslag-tabel thead th{background:#243f7a;color:#fff}'
 				. '.zw-gr26-uitslag-tabel tr.zw-gr26-stripe{background:rgba(0,0,0,.04)}'
 				. '.dark .zw-gr26-uitslag-tabel tr.zw-gr26-stripe{background:rgba(255,255,255,.05)}'
-				. '.zw-gr26-uitslag-tabel tr.zw-gr26-ghost{opacity:.4}'
+				. '.zw-gr26-uitslag-tabel tr.zw-gr26-ghost{color:#666}'
+				. '.dark .zw-gr26-uitslag-tabel tr.zw-gr26-ghost{color:#99a1af}'
+				. '.zw-gr26-uitslag-tabel tr.zw-gr26-ghost .zw-gr26-uitslag-dot{opacity:.4}'
 				. '.zw-gr26-uitslag-diff{font-size:.8em;font-weight:600;padding:2px 6px;border-radius:4px}'
 				. '.zw-gr26-uitslag-diff--plus{color:#2e7d32;background:#e8f5e9}'
 				. '.zw-gr26-uitslag-diff--min{color:#c62828;background:#ffebee}'
 				. '.zw-gr26-uitslag-diff--nw{color:#1565c0;background:#e3f2fd}'
-				. '.dark .zw-gr26-uitslag-opkomst--2022{background:rgba(255,255,255,.05)!important;color:rgba(255,255,255,.5)!important}'
+				. '.dark .zw-gr26-uitslag-opkomst--2022{background:rgba(255,255,255,.05)!important;color:#99a1af!important}'
 				. '.zw-gr26-uitslag-opkomst{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}'
 				. '@media(max-width:480px){.zw-gr26-uitslag-opkomst span{font-size:.72em!important;padding:4px 9px!important}}'
 				. '</style>';
@@ -125,7 +127,8 @@ class Shortcode_Uitslag_Tabel {
 			$html .= '<tr' . $class_attr . '>';
 			++$row_index;
 			$name_style = $is_ghost ? 'text-decoration:line-through' : '';
-			$html      .= '<td style="' . $cell . '"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'
+			$html      .= '<td style="' . $cell . '"><span class="zw-gr26-uitslag-dot"'
+				. ' style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'
 				. esc_attr( $partij['kleur'] ) . ';margin-right:8px;vertical-align:middle"></span>'
 				. '<span' . ( '' !== $name_style ? ' style="' . $name_style . '"' : '' ) . '>'
 				. esc_html( $partij['naam'] ) . '</span></td>';

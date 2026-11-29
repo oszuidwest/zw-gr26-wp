@@ -12,8 +12,8 @@
 
     /* Text */
     --zw-gr26-text: #32373c;
-    --zw-gr26-muted: #999;
-    --zw-gr26-text-light: #bbb;
+    --zw-gr26-muted: #666;
+    --zw-gr26-text-light: #707070;
 
     /* Backgrounds */
     --zw-gr26-bg: #f4f5f7;
@@ -538,8 +538,8 @@ a.zw-gr26-hero__nav-item:hover::before {
 }
 
 .zw-gr26-binnenkort__badge {
-    background: rgba(255, 255, 255, 0.85);
-    color: #666;
+    background: #fff;
+    color: var(--zw-gr26-muted);
 }
 
 /* === EXPLAINERS CAROUSEL === */
@@ -710,7 +710,7 @@ a.zw-gr26-hero__nav-item:hover::before {
 
 .zw-gr26-prow--disabled {
     cursor: default;
-    opacity: 0.5;
+    color: var(--zw-gr26-muted);
 }
 
 .zw-gr26-prow--disabled:hover {
@@ -718,7 +718,7 @@ a.zw-gr26-hero__nav-item:hover::before {
 }
 
 .zw-gr26-prow--disabled .zw-gr26-prow__link-text {
-    color: #72777c;
+    color: var(--zw-gr26-muted);
 }
 
 .zw-gr26-prow--disabled .zw-gr26-prow__link-text::after {
@@ -1210,8 +1210,13 @@ body.zw-gr26-modal-open {
 }
 
 .zw-gr26-tbl__ghost {
-    opacity: 0.4;
     pointer-events: none;
+    color: var(--zw-gr26-muted);
+}
+
+/* Fade the party dot only: fading the whole row drops the text below 4.5:1. */
+.zw-gr26-tbl__ghost .zw-gr26-tbl__dot {
+    opacity: 0.4;
 }
 
 .zw-gr26-tbl__ghost .zw-gr26-tbl__name {
@@ -1285,7 +1290,7 @@ body.zw-gr26-modal-open {
 }
 
 .zw-gr26-coal-status__reset:hover {
-    color: var(--zw-gr26-muted);
+    color: var(--zw-gr26-text);
 }
 
 /* --- Coal mode & majority state --- */
@@ -1414,6 +1419,11 @@ body.zw-gr26-modal-open {
     top: 12px;
     right: 12px;
     z-index: 1;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.zw-gr26-video-modal .zw-gr26-modal__close:hover {
+    background: rgba(0, 0, 0, 0.8);
 }
 
 @keyframes zw-gr26-video-in {
@@ -1474,7 +1484,7 @@ body.zw-gr26-modal-open {
 
 .zw-gr26-stem__adres {
     font-size: 13px;
-    color: #666;
+    color: var(--zw-gr26-muted);
     margin-top: 1px;
 }
 
@@ -1712,15 +1722,18 @@ body.zw-gr26-modal-open {
     font-weight: 700;
     text-decoration: none;
     color: #fff;
-    transition: opacity var(--zw-gr26-ease-fast);
+    transition: filter var(--zw-gr26-ease-fast);
 }
 
 .zw-gr26-podcast__btn:hover {
-    opacity: 0.85;
+    filter: brightness(0.9);
 }
 
-.zw-gr26-podcast__btn--spotify {
+.zw-gr26-podcast__btn--spotify,
+.zw-gr26-podcast__btn--spotify:hover,
+.zw-gr26-podcast__btn--spotify:focus {
     background: #1db954;
+    color: #191414;
 }
 
 .zw-gr26-podcast__btn--apple {
@@ -2053,34 +2066,19 @@ body.zw-gr26-modal-open {
 
 .zw-gr26-prow:focus-visible,
 .zw-gr26-section__link:focus-visible,
-.zw-gr26-stem__website:focus-visible {
+.zw-gr26-stem__website:focus-visible,
+.zw-gr26-coal-status__reset:focus-visible,
+.zw-gr26-programma__select:focus-visible {
     outline: 2px solid var(--zw-gr26-blue);
     outline-offset: 2px;
 }
 
-.zw-gr26-modal__close:focus,
+/* Buttons on a dark or coloured background */
 .zw-gr26-modal__close:focus-visible,
-.zw-gr26-modal__refresh:focus,
-.zw-gr26-modal__refresh:focus-visible {
-    outline: none;
-    background: rgba(255, 255, 255, 0.4);
-}
-
-.zw-gr26-coal-toggle:focus,
+.zw-gr26-modal__refresh:focus-visible,
 .zw-gr26-coal-toggle:focus-visible {
-    outline: none;
-    background: #15326e;
-}
-
-.zw-gr26-coal-status__reset:focus,
-.zw-gr26-coal-status__reset:focus-visible {
-    outline: none;
-    color: var(--zw-gr26-muted);
-}
-
-.zw-gr26-programma__select:focus-visible {
-    border-color: var(--zw-gr26-red);
-    outline: none;
+    outline: 2px solid #fff;
+    outline-offset: -4px;
 }
 
 /* === RESPONSIVE === */

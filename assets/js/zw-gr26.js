@@ -219,11 +219,11 @@
 
     /**
      * Builds table rows from party data. Disappeared parties (0 seats in 2026
-     * while having had seats in 2022) are rendered as ghost rows with reduced
-     * opacity and a strikethrough on the party name.
+     * while having had seats in 2022) get the zw-gr26-tbl__ghost class: they
+     * are not clickable and are left out of the returned rows.
      *
      * Each row displays the party color dot, name, seat count, and optional
-     * seat difference. Returns the created rows for coalition mode usage.
+     * seat difference. Returns the non-ghost rows for coalition mode.
      *
      * @access private
      *
@@ -231,7 +231,7 @@
      * @param {Object[]}               partijen Array of party objects.
      * @param {boolean}                is2026   Whether to show 2026 or 2022 seat counts.
      * @param {function}               onClick  Callback when a row is clicked.
-     * @return {HTMLTableRowElement[]} Created table rows.
+     * @return {HTMLTableRowElement[]} Non-ghost table rows.
      */
     function buildTableRows(tbody, partijen, is2026, onClick) {
         tbody.replaceChildren();
