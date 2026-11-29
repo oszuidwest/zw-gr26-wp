@@ -1290,7 +1290,7 @@ body.zw-gr26-modal-open {
 }
 
 .zw-gr26-coal-status__reset:hover {
-    color: var(--zw-gr26-muted);
+    color: var(--zw-gr26-text);
 }
 
 /* --- Coal mode & majority state --- */
