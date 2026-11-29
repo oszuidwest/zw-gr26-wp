@@ -1366,7 +1366,10 @@ body.zw-gr26-modal-open {
 }
 
 .is-coal-mode .zw-gr26-tbl tbody tr.is-selected td:first-child::before {
+    /* Fallback for browsers without alt text in content (Safari < 17.4, Firefox < 128). */
     content: "\2713  ";
+    /* biome-ignore lint/suspicious/noDuplicateProperties: empty alt text keeps the checkmark out of the accessible name; aria-pressed carries the state */
+    content: "\2713  " / "";
     font-size: 11px;
     font-weight: 700;
     color: var(--zw-gr26-blue);
