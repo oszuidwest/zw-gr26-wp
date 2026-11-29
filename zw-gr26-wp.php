@@ -6,7 +6,7 @@
  * Author: Streekomroep ZuidWest
  * Text Domain: zw-gr26
  * License: GPL-2.0-or-later
- * Requires PHP: 8.3
+ * Requires PHP: 8.4
  * Requires at least: 7.0
  *
  * @package ZWGR26
