@@ -238,7 +238,8 @@
         button.type = 'button';
         button.className = 'zw-gr26-tbl__toggle';
         button.setAttribute('aria-pressed', 'false');
-        // A held Enter key clicks a button on every repeat; toggle once.
+        // A held Enter key clicks a button on every repeat (and relaunches
+        // the majority confetti); toggle once per press.
         button.addEventListener('keydown', (e) => {
             if (e.repeat && e.key === 'Enter') e.preventDefault();
         });
@@ -459,6 +460,13 @@
                     });
                 } else {
                     donutTotal.textContent = getTotalZetels();
+                    // Safari does not focus a clicked button, so focus can
+                    // still be on a party button that is about to be removed.
+                    if (
+                        rows.some((row) => row.contains(document.activeElement))
+                    ) {
+                        coalToggle.focus();
+                    }
                     for (const row of rows) {
                         row.classList.remove('is-selected', 'coal-hint');
                         setRowToggle(row, false);
