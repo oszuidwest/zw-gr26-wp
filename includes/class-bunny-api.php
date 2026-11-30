@@ -403,14 +403,14 @@ class Bunny_API {
 	}
 
 	/**
-	 * Returns the Bunny iframe player URL for a video.
+	 * Returns the Bunny player URL for a video.
 	 *
 	 * @param int    $library_id Bunny library ID.
 	 * @param string $video_id   Video GUID.
-	 * @return string Iframe player URL.
+	 * @return string Player URL.
 	 */
 	public function get_player_url( int $library_id, string $video_id ): string {
-		return 'https://iframe.mediadelivery.net/play/' . $library_id . '/' . $video_id;
+		return 'https://player.mediadelivery.net/play/' . $library_id . '/' . $video_id;
 	}
 
 	/**
